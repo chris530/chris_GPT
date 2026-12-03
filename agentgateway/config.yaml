@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+#
+# agentgateway as an OpenAI-compatible LLM proxy in front of chris-gpt.
+#   clients -> agentgateway :4000 -> chris-gpt (Ollama-compatible) :11435
+#
+# Run:   make serve      (terminal 1)
+#        make gateway    (terminal 2)
+#        make ask-gateway
+#
+# The `ollama` provider defaults to http://localhost:11434/v1; baseUrl points it at chris-gpt instead.
+# To put real Ollama models behind the same gateway, add another entry without params.baseUrl.
+llm:
+  port: 4000
+  models:
+  - name: '*'
+    provider: ollama
+    params:
+      baseUrl: http://localhost:11435/v1
